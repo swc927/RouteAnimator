@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Route Animator by SWC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Route Animator by SWC</h1>
+    <p class="tagline">Upload a map then trace and animate the route with glow.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel controls">
+      <div class="uploader">
+        <label for="fileInput" class="btn">Upload map image</label>
+        <input id="fileInput" type="file" accept="image/*">
+      </div>
+
+      <div class="pickers">
+        <button id="pickColor" class="btn">Pick route colour on map</button>
+        <div class="color-display">
+          <div id="pickedSwatch"></div>
+          <input id="manualColor" type="color" value="#ff0000" title="Manual colour">
+        </div>
+        <label>Colour tolerance
+          <input id="tolerance" type="range" min="5" max="120" value="40">
+          <span id="tolVal">40</span>
+        </label>
+      </div>
+
+      <div class="points">
+        <button id="pickStart" class="btn">Choose start point</button>
+        <button id="pickEnd" class="btn">Choose finish point</button>
+        <button id="swapDir" class="btn">Reverse direction</button>
+      </div>
+
+      <div class="settings">
+        <label>Glow colour
+          <input id="glowColor" type="color" value="#00e1ff">
+        </label>
+        <label>Stroke width
+          <input id="strokeWidth" type="range" min="2" max="18" value="8">
+          <span id="strokeVal">8</span>
+        </label>
+        <label>Speed px per second
+          <input id="speed" type="range" min="50" max="1000" value="300">
+          <span id="speedVal">300</span>
+        </label>
+        <label>Background blur
+          <input id="bgBlur" type="range" min="0" max="6" value="0">
+          <span id="blurVal">0</span>
+        </label>
+      
+      <div class="more-settings">
+        <h3>Advanced controls</h3>
+        <label>Mode
+          <select id="mode">
+            <option value="reveal">Reveal from start</option>
+            <option value="traveller">Traveller with tail</option>
+          </select>
+        </label>
+        <label>Tail length px
+          <input id="tailLen" type="range" min="10" max="1500" value="220">
+          <span id="tailVal">220</span>
+        </label>
+        <label>Glow intensity
+          <input id="glowIntensity" type="range" min="0" max="3" step="0.1" value="1.0">
+          <span id="glowIntVal">1.0</span>
+        </label>
+        <label>Head size px
+          <input id="headSize" type="range" min="0" max="40" value="12">
+          <span id="headSizeVal">12</span>
+        </label>
+        <label>Arrowhead
+          <input id="arrowHead" type="checkbox" checked>
+        </label>
+        <label>Pulsing head
+          <input id="pulseHead" type="checkbox" checked>
+        </label>
+        <label>Loop animation
+          <input id="loop" type="checkbox">
+        </label>
+        <label>Loop delay ms
+          <input id="loopDelay" type="number" value="600">
+        </label>
+        <label>Easing
+          <select id="easing">
+            <option value="linear">Linear</option>
+            <option value="easeInOutCubic">Ease in out cubic</option>
+            <option value="easeOutQuad">Ease out quad</option>
+          </select>
+        </label>
+        <label>Path smoothing epsilon
+          <input id="epsilon" type="range" min="0.5" max="6" step="0.1" value="1.5">
+          <span id="epsVal">1.5</span>
+        </label>
+        <label>Sampling step px
+          <input id="sampleStep" type="range" min="1" max="6" value="2">
+          <span id="sampleVal">2</span>
+        </label>
+        <label>Dim background percent
+          <input id="bgDim" type="range" min="0" max="80" value="0">
+          <span id="dimVal">0</span>
+        </label>
+        <div class="dual-colour">
+          <label>Stroke colour A
+            <input id="glowColorA" type="color" value="#00e1ff">
+          </label>
+          <label>Stroke colour B
+            <input id="glowColorB" type="color" value="#a77bff">
+          </label>
+          <label>Blend A to B
+            <input id="blendAB" type="checkbox" checked>
+          </label>
+        </div>
+        <div class="presets">
+          <button id="savePreset" class="btn">Save preset</button>
+          <button id="loadPreset" class="btn">Load preset</button>
+          <button id="resetPreset" class="btn">Reset defaults</button>
+        </div>
+        <div class="scrub">
+          <label>Scrub progress
+            <input id="scrub" type="range" min="0" max="1000" value="0">
+            <span id="scrubVal">0</span>
+          </label>
+        </div>
+      </div>
+
+
+      <div class="actions">
+        <button id="traceBtn" class="btn primary">Trace route</button>
+        <button id="animateBtn" class="btn primary">Animate</button>
+        <button id="stopBtn" class="btn">Stop</button>
+      </div>
+
+      <div class="exports">
+        <button id="downloadWebM" class="btn">Download animation video WebM</button>
+        <button id="downloadEmbed" class="btn">Download embed package</button>
+      </div>
+
+      <details class="help">
+        <summary>How to use on your website</summary>
+        <ol>
+          <li>Click Upload map image and pick your map that already has a coloured route line.</li>
+          <li>Click Pick route colour then click the route colour on the map. Or type it with Manual colour.</li>
+          <li>Set Colour tolerance higher if the route on the map has shading or compression artefacts.</li>
+          <li>Click Choose start point then click the exact start of the route on the map.</li>
+          <li>Click Choose finish point then click the end of the route.</li>
+          <li>Click Trace route. The app uses A star to find a path through pixels matching your colour.</li>
+          <li>Tweak Stroke width, Glow colour, Speed and Background blur.</li>
+          <li>Click Animate. Use Reverse direction if needed.</li>
+          <li>Click Download animation video to save a WebM for socials or presentations.</li>
+          <li>Click Download embed package to get an HTML file and script that you can drop into your site.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="panel stage">
+      <div class="canvas-wrap">
+        <div id="dimOverlay"></div>
+        <canvas id="bgCanvas"></canvas>
+        <canvas id="overlayCanvas"></canvas>
+      </div>
+      <div class="legend">
+        <span class="chip start">Start</span>
+        <span class="chip end">Finish</span>
+        <span class="chip path">Traced path</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Built with vanilla JS. No external services used.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

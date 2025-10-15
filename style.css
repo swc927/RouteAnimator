@@ -1,0 +1,95 @@
+/* Route Animator by SWC styles */
+:root{
+  --bg1: #0b0f19;
+  --bg2: radial-gradient(1200px 600px at 10% 10%, #101735 0%, transparent 60%),
+          radial-gradient(1200px 600px at 90% 90%, #1a1f3f 0%, transparent 60%);
+  --card: #0f1524;
+  --muted: #9bb0d3;
+  --accent: #5be3ff;
+  --accent2: #a77bff;
+  --glow: 0 0 18px rgba(91,227,255,.55), 0 0 42px rgba(167,123,255,.35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  color:#e9f1ff;
+  background: linear-gradient(180deg, #070912 0%, #0b0f19 100%), var(--bg2);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+}
+
+.topbar{
+  padding:16px 24px;
+  display:flex;
+  align-items:baseline;
+  gap:18px;
+  background: linear-gradient(90deg, rgba(91,227,255,.08), rgba(167,123,255,.08));
+  box-shadow: var(--glow);
+  position:sticky; top:0; z-index:10;
+}
+.topbar h1{margin:0; font-size:22px; letter-spacing:.5px}
+.topbar .tagline{margin:0; color:var(--muted)}
+
+.container{
+  display:grid;
+  grid-template-columns: 360px 1fr;
+  gap:18px;
+  padding:18px;
+}
+.panel{
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;
+  box-shadow: var(--glow);
+}
+.controls{padding:14px}
+.controls .btn{margin:6px 0}
+
+.btn{
+  border:1px solid rgba(255,255,255,.2);
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  color:#e9f1ff;
+  padding:10px 12px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn.primary{border-color:var(--accent); box-shadow: 0 0 16px rgba(91,227,255,.35)}
+.btn:disabled{opacity:.5; cursor:not-allowed}
+
+label{display:flex; align-items:center; justify-content:space-between; margin:8px 0; gap:8px}
+input[type="range"]{width:60%}
+#fileInput{display:none}
+
+.pickers{display:grid; gap:8px}
+.color-display{display:flex; align-items:center; gap:10px}
+#pickedSwatch{width:24px; height:24px; border-radius:8px; border:1px solid rgba(255,255,255,.3)}
+
+.points{display:flex; gap:8px; flex-wrap:wrap}
+.settings{margin-top:8px; display:grid; gap:6px}
+.actions, .exports{margin-top:10px; display:flex; gap:8px; flex-wrap:wrap}
+
+.stage{padding:12px}
+.canvas-wrap{position:relative; width:100%; max-height:80vh; overflow:auto; border-radius:12px}
+#bgCanvas, #overlayCanvas{display:block; width:100%; height:auto}
+#bgCanvas{filter: none}
+#overlayCanvas{position:absolute; left:0; top:0; pointer-events:none}
+
+.legend{display:flex; gap:10px; margin-top:8px; color:var(--muted); font-size:12px}
+.chip{padding:6px 8px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1)}
+.chip.start{border-color:#44ff88}
+.chip.end{border-color:#ff5588}
+.chip.path{border-color:var(--accent)}
+
+.foot{padding:18px; text-align:center; color:var(--muted)}
+
+
+.more-settings{margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,.08); display:grid; gap:6px}
+.more-settings h3{margin:4px 0 6px 0; font-size:14px; color:var(--muted)}
+.more-settings .dual-colour{display:flex; gap:10px; flex-wrap:wrap}
+.more-settings .presets{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+.more-settings .scrub{margin-top:6px}
+#dimOverlay{position:absolute; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .2s}
+select{width:60%}
+input[type="number"]{width:60%}

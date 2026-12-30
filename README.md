@@ -27,3 +27,7 @@ You now get:
 - Path smoothing epsilon.
 - Scrub slider to preview any frame without playing.
 - Save and load a local preset for all settings.
+
+## Tool update
+
+Add a slower route animation preset with a subtler glow.
